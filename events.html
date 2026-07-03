@@ -10,13 +10,184 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/dark-mode.css">
     <link rel="stylesheet" href="assets/css/rtl.css">
+    <style>
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 25px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .event-dynamic-card {
+            position: relative;
+            background-color: var(--bg-secondary);
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            overflow: hidden;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            border: 1px solid rgba(255, 122, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1;
+            min-height: 380px;
+        }
+
+        .event-dynamic-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0) 100%);
+            z-index: -1;
+            transition: opacity 0.4s ease, background 0.4s ease;
+            opacity: 0.8;
+        }
+
+        .event-dynamic-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 122, 0, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 122, 0, 0.15);
+        }
+
+        .event-dynamic-card:hover::before {
+            opacity: 1;
+            background: linear-gradient(to top, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.7) 100%);
+        }
+        
+        .card-content-wrapper {
+            z-index: 2;
+        }
+
+        .event-dynamic-card h3 {
+            color: #fff;
+            font-size: 2rem;
+            margin-bottom: 0;
+            transition: transform 0.3s ease, color 0.3s ease, margin-bottom 0.3s ease;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .event-dynamic-card:hover h3 {
+            color: var(--tactical-orange);
+            margin-bottom: 15px;
+        }
+
+        .card-reveal-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, opacity 0.5s ease;
+        }
+
+        .event-dynamic-card:hover .card-reveal-content,
+        .event-dynamic-card:focus .card-reveal-content,
+        .event-dynamic-card:active .card-reveal-content {
+            max-height: 500px;
+            opacity: 1;
+            margin-top: 15px;
+        }
+
+        .event-dynamic-card p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.05rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .event-btn {
+            display: inline-block;
+            padding: 10px 25px;
+            border: 1px solid rgba(255,255,255,0.5);
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+            z-index: 1;
+        }
+        
+        .event-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--tactical-orange);
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .event-dynamic-card:hover .event-btn {
+            border-color: var(--tactical-orange);
+            color: #fff;
+        }
+
+        .event-dynamic-card:hover .event-btn::after {
+            transform: scaleX(1);
+        }
+
+        /* Bento Box Grid Sizing */
+        .event-corporate { grid-column: span 8; background-image: url('assets/images/event_corporate_bg.png'); }
+        .event-birthday { grid-column: span 4; background-image: url('assets/images/event_birthday_bg.png'); }
+        .event-bachelor { grid-column: span 4; background-image: url('assets/images/event_bachelor_bg.png'); }
+        .event-youth { grid-column: span 8; background-image: url('assets/images/event_youth_bg.png'); }
+        .event-private { grid-column: span 6; background-image: url('assets/images/event_private_bg.png'); }
+        .event-milsim { grid-column: span 6; background-image: url('assets/images/event_milsim_bg.png'); }
+
+        @media (max-width: 991px) {
+            .event-corporate, .event-birthday, .event-bachelor, .event-youth, .event-private, .event-milsim {
+                grid-column: span 6;
+                text-align: center;
+            }
+            .card-content-wrapper {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .event-dynamic-card {
+                min-height: 320px;
+            }
+        }
+        @media (max-width: 768px) {
+            .event-corporate, .event-birthday, .event-bachelor, .event-youth, .event-private, .event-milsim {
+                grid-column: span 12;
+            }
+        }
+
+        .animated-events-wrapper {
+            position: relative;
+        }
+        .animated-events-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 20%; left: 50%;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(255,122,0,0.03) 0%, transparent 60%);
+            transform: translate(-50%, -50%);
+            animation: pulse-glow 6s infinite alternate ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes pulse-glow {
+            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.6; }
+            100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+        }
+    </style>
 </head>
 <body>
 
     <!-- Navbar -->
     <nav class="navbar">
         <div class="nav-left">
-            <div class="logo-icon"></div>
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--tactical-orange); margin-right: 8px; width: 28px; height: 28px;"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line></svg>
             <a href="index.html" class="logo-text">RECOIL</a>
         </div>
         <div class="nav-center">
@@ -36,7 +207,19 @@
             <a href="contact.html" class="nav-link">Contact</a>
         </div>
         <div class="nav-right">
-            <button id="theme-toggle" class="icon-btn" title="Toggle Light/Dark Mode">🌓</button>
+            <button id="theme-toggle" class="icon-btn" title="Toggle Light/Dark Mode">
+                <svg id="theme-icon-svg" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
             <button id="rtl-toggle" class="icon-btn" title="Toggle RTL">⇄</button>
             <a href="login.html" class="btn btn-primary">Login</a>
         </div>
@@ -44,74 +227,73 @@
     </nav>
 
     <!-- Page Header -->
-    <header style="padding: 150px 0 80px; text-align: center; background-color: var(--bg-secondary);">
+    <header style="padding: 150px 0 80px; text-align: center; background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('assets/images/hero_events.png'); background-size: cover; background-position: center; position: relative;">
         <div class="container">
             <h1>Special Operations</h1>
             <p class="lead-text" style="max-width: 600px; margin: 0 auto;">Private events engineered for maximum impact.</p>
         </div>
     </header>
 
-    <!-- Event Types -->
-    <section class="section-padding">
+    <section class="section-padding animated-events-wrapper">
         <div class="container">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+            <div class="events-grid">
                 
-                <div class="tactical-card anim-hud-enter">
-                    <div class="card-content">
-                        <h3 style="color: var(--tactical-orange);">Corporate Team Building</h3>
-                        <p>Move beyond trust falls. Our tactical scenarios force teams to communicate, adapt to stress, and lead under pressure. Includes private briefing room and catering options.</p>
-                        <div class="card-footer" style="margin-top: 20px;">
-                            <a href="contact.html" class="btn btn-secondary" style="width: 100%;">Inquire Now</a>
+                <div class="event-dynamic-card event-corporate anim-hud-enter" tabindex="0">
+                    <div class="card-content-wrapper">
+                        <h3>Corporate Team Building</h3>
+                        <div class="card-reveal-content">
+                            <p>Move beyond trust falls. Our tactical scenarios force teams to communicate, adapt to stress, and lead under pressure. Includes private briefing room and catering options.</p>
+                            <a href="contact.html" class="event-btn">Inquire Now</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="tactical-card anim-hud-enter" style="animation-delay: 0.1s;">
-                    <div class="card-content">
-                        <h3 style="color: var(--tactical-orange);">Birthday Operations</h3>
-                        <p>Unforgettable birthday missions for ages 10 and up. Specialized low-impact paintball options available for younger squads to ensure safety without sacrificing the thrill.</p>
-                        <div class="card-footer" style="margin-top: 20px;">
-                            <a href="contact.html" class="btn btn-secondary" style="width: 100%;">Inquire Now</a>
+                <div class="event-dynamic-card event-birthday anim-hud-enter" style="animation-delay: 0.1s;" tabindex="0">
+                    <div class="card-content-wrapper">
+                        <h3>Birthday Operations</h3>
+                        <div class="card-reveal-content">
+                            <p>Unforgettable missions for ages 10+. Specialized low-impact paintball available to ensure safety without sacrificing the thrill.</p>
+                            <a href="contact.html" class="event-btn">Inquire Now</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="tactical-card anim-hud-enter" style="animation-delay: 0.2s;">
-                    <div class="card-content">
-                        <h3 style="color: var(--tactical-orange);">Bachelor / Bachelorette</h3>
-                        <p>The ultimate send-off. We design custom game modes (including VIP Escort or Juggernaut) focused entirely around the guest of honor.</p>
-                        <div class="card-footer" style="margin-top: 20px;">
-                            <a href="contact.html" class="btn btn-secondary" style="width: 100%;">Inquire Now</a>
+                <div class="event-dynamic-card event-bachelor anim-hud-enter" style="animation-delay: 0.2s;" tabindex="0">
+                    <div class="card-content-wrapper">
+                        <h3>Bachelor / Bachelorette</h3>
+                        <div class="card-reveal-content">
+                            <p>The ultimate send-off. We design custom game modes entirely around the guest of honor.</p>
+                            <a href="contact.html" class="event-btn">Inquire Now</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="tactical-card anim-hud-enter" style="animation-delay: 0.3s;">
-                    <div class="card-content">
-                        <h3 style="color: var(--tactical-orange);">School & Youth Groups</h3>
-                        <p>Discounted rates for large youth groups. Focus on sportsmanship, teamwork, and following rules of engagement in a highly supervised environment.</p>
-                        <div class="card-footer" style="margin-top: 20px;">
-                            <a href="contact.html" class="btn btn-secondary" style="width: 100%;">Inquire Now</a>
+                <div class="event-dynamic-card event-youth anim-hud-enter" style="animation-delay: 0.3s;" tabindex="0">
+                    <div class="card-content-wrapper">
+                        <h3>School & Youth Groups</h3>
+                        <div class="card-reveal-content">
+                            <p>Discounted rates for large youth groups. Focus on sportsmanship, teamwork, and following rules of engagement in a highly supervised environment.</p>
+                            <a href="contact.html" class="event-btn">Inquire Now</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="tactical-card anim-hud-enter" style="animation-delay: 0.4s;">
-                    <div class="card-content">
-                        <h3 style="color: var(--tactical-orange);">Private Tournaments</h3>
-                        <p>Host your own competitive speedball or tactical tournament. We provide dedicated referees, a digital leaderboard system, and tournament-grade paint/BBs for serious competitors.</p>
-                        <div class="card-footer" style="margin-top: 20px;">
-                            <a href="contact.html" class="btn btn-secondary" style="width: 100%;">Inquire Now</a>
+                <div class="event-dynamic-card event-private anim-hud-enter" style="animation-delay: 0.4s;" tabindex="0">
+                    <div class="card-content-wrapper">
+                        <h3>Private Tournaments</h3>
+                        <div class="card-reveal-content">
+                            <p>Host your own competitive tournament. We provide dedicated referees, a digital leaderboard system, and tournament-grade supplies.</p>
+                            <a href="contact.html" class="event-btn">Inquire Now</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="tactical-card anim-hud-enter" style="animation-delay: 0.5s;">
-                    <div class="card-content">
-                        <h3 style="color: var(--tactical-orange);">MilSim Training</h3>
-                        <p>Advanced military simulation events. Perfect for law enforcement, security personnel, or serious tactical enthusiasts looking for ultra-realistic scenarios and strict rules of engagement.</p>
-                        <div class="card-footer" style="margin-top: 20px;">
-                            <a href="contact.html" class="btn btn-secondary" style="width: 100%;">Inquire Now</a>
+                <div class="event-dynamic-card event-milsim anim-hud-enter" style="animation-delay: 0.5s;" tabindex="0">
+                    <div class="card-content-wrapper">
+                        <h3>MilSim Training</h3>
+                        <div class="card-reveal-content">
+                            <p>Advanced military simulation events. Perfect for law enforcement, security personnel, or serious tactical enthusiasts looking for ultra-realistic scenarios.</p>
+                            <a href="contact.html" class="event-btn">Inquire Now</a>
                         </div>
                     </div>
                 </div>
@@ -218,7 +400,7 @@
                     <label class="form-label">Mission Objectives / Special Requests</label>
                     <textarea class="form-control" rows="4" placeholder="Need catering? Specific game modes? Let us know."></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem; margin-top: 15px;">Submit Operation Request</button>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem; margin-top: 15px;">Submit Request</button>
             </form>
         </div>
     </section>
@@ -229,7 +411,7 @@
             <div class="footer-grid">
                 <div class="footer-col">
                     <div class="nav-left" style="margin-bottom: 20px;">
-                        <div class="logo-icon"></div>
+                        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--tactical-orange); margin-right: 8px; width: 28px; height: 28px;"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line></svg>
                         <span class="logo-text">RECOIL</span>
                     </div>
                     <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem;">A premium tactical combat simulation arena providing elite paintball and airsoft experiences.</p>
@@ -258,9 +440,18 @@
                 <div class="footer-col">
                     <h4 class="footer-heading">Contact Us</h4>
                     <ul class="footer-contact">
-                        <li>104 Tactical Way<br>Sector 7, Metro City 90210</li>
-                        <li>comms@combatarena.com</li>
-                        <li>1-800-COMBAT-00</li>
+                        <li style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 15px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--tactical-orange); flex-shrink: 0; margin-top: 4px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>104 Tactical Way<br>Sector 7, Metro City 90210</span>
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--tactical-orange); flex-shrink: 0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <span>comms@combatarena.com</span>
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 10px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--tactical-orange); flex-shrink: 0;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            <span>1-800-COMBAT-00</span>
+                        </li>
                     </ul>
                 </div>
             </div>

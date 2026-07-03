@@ -102,14 +102,26 @@
 <body>
 
     <div style="position: absolute; top: 20px; right: 20px; z-index: 10; display: flex; gap: 10px;">
-        <button id="theme-toggle" class="icon-btn" title="Toggle Light/Dark Mode">🌓</button>
+        <button id="theme-toggle" class="icon-btn" title="Toggle Light/Dark Mode">
+                <svg id="theme-icon-svg" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
         <button id="rtl-toggle" class="icon-btn" title="Toggle RTL">⇄</button>
     </div>
     
     <div class="auth-container anim-hud-enter">
         <div class="auth-header">
             <a href="index.html" style="display: inline-flex; align-items: center; justify-content: center; text-decoration: none; margin-bottom: 20px;">
-                <div class="logo-icon" style="margin-right: 10px;"></div>
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--tactical-orange); margin-right: 10px; width: 36px; height: 36px;"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line></svg>
                 <span class="logo-text" style="font-size: 2.2rem; margin: 0; line-height: 1;">RECOIL</span>
             </a>
             <h2 style="font-size: 2rem;">Login</h2>

@@ -128,7 +128,7 @@
     <!-- Navbar -->
     <nav class="navbar">
         <div class="nav-left">
-            <div class="logo-icon"></div>
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--tactical-orange); margin-right: 8px; width: 28px; height: 28px;"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line></svg>
             <a href="index.html" class="logo-text">RECOIL</a>
         </div>
         <div class="nav-center">
@@ -148,7 +148,19 @@
             <a href="contact.html" class="nav-link">Contact</a>
         </div>
         <div class="nav-right">
-            <button id="theme-toggle" class="icon-btn" title="Toggle Light/Dark Mode">🌓</button>
+            <button id="theme-toggle" class="icon-btn" title="Toggle Light/Dark Mode">
+                <svg id="theme-icon-svg" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
             <button id="rtl-toggle" class="icon-btn" title="Toggle RTL">⇄</button>
             <a href="login.html" class="btn btn-primary">Login</a>
         </div>
@@ -156,7 +168,7 @@
     </nav>
 
     <!-- Page Header -->
-    <header style="padding: 150px 0 80px; text-align: center; background-color: var(--bg-secondary);">
+    <header style="padding: 150px 0 80px; text-align: center; background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('assets/images/hero_gallery.png'); background-size: cover; background-position: center; position: relative;">
         <div class="container">
             <h1>Action Intelligence</h1>
             <p class="lead-text" style="max-width: 600px; margin: 0 auto;">Visual records from recent deployments and corporate engagements.</p>
@@ -357,7 +369,7 @@
             <div class="footer-grid">
                 <div class="footer-col">
                     <div class="nav-left" style="margin-bottom: 20px;">
-                        <div class="logo-icon"></div>
+                        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--tactical-orange); margin-right: 8px; width: 28px; height: 28px;"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line></svg>
                         <span class="logo-text">RECOIL</span>
                     </div>
                     <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem;">A premium tactical combat simulation arena providing elite paintball and airsoft experiences.</p>
@@ -386,9 +398,18 @@
                 <div class="footer-col">
                     <h4 class="footer-heading">Contact Us</h4>
                     <ul class="footer-contact">
-                        <li>104 Tactical Way<br>Sector 7, Metro City 90210</li>
-                        <li>comms@combatarena.com</li>
-                        <li>1-800-COMBAT-00</li>
+                        <li style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 15px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--tactical-orange); flex-shrink: 0; margin-top: 4px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>104 Tactical Way<br>Sector 7, Metro City 90210</span>
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--tactical-orange); flex-shrink: 0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <span>comms@combatarena.com</span>
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 10px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--tactical-orange); flex-shrink: 0;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            <span>1-800-COMBAT-00</span>
+                        </li>
                     </ul>
                 </div>
             </div>

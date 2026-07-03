@@ -248,30 +248,10 @@ body.light-mode .btn-secondary {
 .logo-icon {
   width: 28px;
   height: 28px;
-  position: relative;
-  background: transparent;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   margin-right: 5px;
-}
-
-.logo-icon::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  border: 3px solid var(--tactical-orange);
-  border-radius: 50%;
-  border-top-color: transparent;
-  transform: rotate(45deg);
-}
-
-.logo-icon::after {
-  content: '';
-  position: absolute;
-  top: 50%; left: 50%;
-  width: 8px; height: 8px;
-  background-color: var(--tactical-orange);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
 }
 
 .nav-center {
@@ -1860,4 +1840,10 @@ textarea.form-control {
     display: flex;
     justify-content: center;
   }
+}
+
+/* Force white text on image-background hero headers */
+header[style*="background-size: cover"] h1,
+header[style*="background-size: cover"] p {
+    color: #FFFFFF !important;
 }
